@@ -1,4 +1,7 @@
 module Main (main) where
 
 main :: IO ()
-main = putStrLn "Hello, Haskell!"
+main = do
+    let filepath = "external-data/color.json"
+    content <- readFile filepath
+    putStrLn content
