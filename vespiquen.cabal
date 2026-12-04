@@ -71,6 +71,7 @@ executable vespiquen
     build-depends:    base ^>=4.21.0.0
                     , aeson == 2.3.3.0
                     , bytestring == 0.12.2.0
+                    , text == 2.1.5
 
     -- Directories containing source files.
     hs-source-dirs:   app
