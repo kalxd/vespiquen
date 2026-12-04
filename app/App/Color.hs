@@ -70,11 +70,6 @@ colorTermToText level term = T.unlines [ indentLevel level <> "StaticCellItem {"
                                                   , ","
                                                   ]
                                        , T.concat [ memberIndent
-                                                  , "name :"
-                                                  , T.pack term.name
-                                                  , ","
-                                                  ]
-                                       , T.concat [ memberIndent
                                                   , "rgb: Color::from_rgb_u8("
                                                   , T.show term.rgb.red
                                                   , ", "
@@ -84,11 +79,12 @@ colorTermToText level term = T.unlines [ indentLevel level <> "StaticCellItem {"
                                                   , "),"
                                                   ]
                                        , T.concat [ memberIndent
-                                                  , "hex: "
+                                                  , "hex: \""
                                                   , T.pack term.hex
+                                                  , "\","
                                                   ]
                                        , T.concat [ memberIndent
-                                                  , "cmyk: cmyk("
+                                                  , "cmyk: \"cmyk("
                                                   , T.show term.cmyk.cyan
                                                   , ", "
                                                   , T.show term.cmyk.magenta
@@ -96,24 +92,24 @@ colorTermToText level term = T.unlines [ indentLevel level <> "StaticCellItem {"
                                                   , T.show term.cmyk.yellow
                                                   , ", "
                                                   , T.show term.cmyk.key
-                                                  , "),"
+                                                  , ")\","
                                                   ]
                                        , T.concat [ memberIndent
-                                                  , "pinyin: "
+                                                  , "pinyin: \""
                                                   , T.pack term.pinyin
-                                                  , ","
+                                                  , "\","
                                                   ]
                                        , T.concat [ memberIndent
-                                                  , "name: "
-                                                  , T.pack term.pinyin
-                                                  , ","]
+                                                  , "name: \""
+                                                  , T.pack term.name
+                                                  , "\","]
                                        , indentLevel level <> "},"
                                        ]
     where nlvl = level + 1
           memberIndent = indentLevel nlvl
 
 sampleModule :: [ColorTerm] -> T.Text
-sampleModule xs = T.unlines $ [ "use crate::module::StaticCellItem;"
+sampleModule xs = T.unlines $ [ "use crate::model::StaticCellItem;"
                               , "use slint::Color;"
                               , "pub const CELL_ITEMS: [StaticCellItem; " <> T.show size <> "] = ["
                               ] ++ map (colorTermToText 1) xs ++ ["];"]
