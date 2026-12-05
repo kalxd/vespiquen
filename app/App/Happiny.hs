@@ -2,9 +2,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- | 颜色的定义。
 
-module App.Color ( ColorTerm
-                 , writeSampleModuleFile
-                 ) where
+module App.Happiny ( ColorTerm
+                   , writeSampleModuleFile
+                   ) where
 
 import Data.Word (Word8)
 import Data.Aeson ( FromJSON(..)
@@ -63,8 +63,7 @@ indentLevel :: Level -> T.Text
 indentLevel level = fold $ replicate level "\t"
 
 colorTermToText :: Level -> ColorTerm -> T.Text
-colorTermToText level term = T.unlines [ "// 由vespiquen生成。"
-                                       , indentLevel level <> "StaticCellItem {"
+colorTermToText level term = T.unlines [ indentLevel level <> "StaticCellItem {"
                                        , T.concat [ memberIndent
                                                   , "id: "
                                                   , T.show term.colorId
@@ -110,7 +109,8 @@ colorTermToText level term = T.unlines [ "// 由vespiquen生成。"
           memberIndent = indentLevel nlvl
 
 sampleModule :: [ColorTerm] -> T.Text
-sampleModule xs = T.unlines $ [ "use crate::model::StaticCellItem;"
+sampleModule xs = T.unlines $ [ "// 由vespinquen生成。"
+                              , "use crate::model::StaticCellItem;"
                               , "use slint::Color;"
                               , ""
                               , "pub const CELL_ITEMS: [StaticCellItem; " <> T.show size <> "] = ["

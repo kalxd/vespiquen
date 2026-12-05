@@ -1,7 +1,7 @@
 {-# LANGUAGE TypeApplications #-}
 module Main (main) where
 
-import App.Color (ColorTerm, writeSampleModuleFile)
+import App.Happiny (ColorTerm, writeSampleModuleFile)
 
 import qualified Data.ByteString.Lazy as B
 import Data.Aeson (decode)
