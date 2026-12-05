@@ -63,7 +63,8 @@ indentLevel :: Level -> T.Text
 indentLevel level = fold $ replicate level "\t"
 
 colorTermToText :: Level -> ColorTerm -> T.Text
-colorTermToText level term = T.unlines [ indentLevel level <> "StaticCellItem {"
+colorTermToText level term = T.unlines [ "// 由vespiquen生成。"
+                                       , indentLevel level <> "StaticCellItem {"
                                        , T.concat [ memberIndent
                                                   , "id: "
                                                   , T.show term.colorId
@@ -111,6 +112,7 @@ colorTermToText level term = T.unlines [ indentLevel level <> "StaticCellItem {"
 sampleModule :: [ColorTerm] -> T.Text
 sampleModule xs = T.unlines $ [ "use crate::model::StaticCellItem;"
                               , "use slint::Color;"
+                              , ""
                               , "pub const CELL_ITEMS: [StaticCellItem; " <> T.show size <> "] = ["
                               ] ++ map (colorTermToText 1) xs ++ ["];"]
     where size = length xs
