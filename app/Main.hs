@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeApplications #-}
 module Main (main) where
 
 import App.Happiny (ColorTerm, writeSampleModuleFile)
